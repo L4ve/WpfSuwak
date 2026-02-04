@@ -20,5 +20,36 @@ namespace WpfTest
         {
             InitializeComponent();
         }
+
+        private void ChangeColor(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (Prosto == null || RSlider == null || GSlider == null || BSlider == null)
+                return;
+            if (Prosto == null || RLabel == null || GLabel == null || BLabel == null)
+                return;
+
+            byte r = (byte)RSlider.Value;
+            byte g = (byte)GSlider.Value;
+            byte b = (byte)BSlider.Value;
+
+            RLabel.Content = r.ToString();
+            GLabel.Content = g.ToString();
+            BLabel.Content = b.ToString();
+
+            Prosto.Fill = new SolidColorBrush(Color.FromRgb(r, g, b));
+        }
+
+        private void Buttonclicked(object sender, RoutedEventArgs e)
+        {
+            byte r = (byte)RSlider.Value;
+            byte g = (byte)GSlider.Value;
+            byte b = (byte)BSlider.Value;
+
+            RLabel.Content = r.ToString();
+            GLabel.Content = g.ToString();
+            BLabel.Content = b.ToString();
+            Ye.Content = $"{r},{g},{b}";
+            Ye.Background = new SolidColorBrush(Color.FromRgb(r, g, b));
+        }
     }
 }
